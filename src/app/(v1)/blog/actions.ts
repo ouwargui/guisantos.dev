@@ -14,11 +14,7 @@ const signupEmail = z.tuple([
 ]);
 
 type SignupState =
-  | 'idle'
-  | 'subscribed'
-  | 'invalid-email'
-  | 'rate-limited'
-  | 'error';
+  'idle' | 'subscribed' | 'invalid-email' | 'rate-limited' | 'error';
 
 export async function subscribeToNewsletter(
   _prevState: SignupState,

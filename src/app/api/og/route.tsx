@@ -1,15 +1,13 @@
+import {readFile} from 'node:fs/promises';
+import {join} from 'node:path';
 import {ImageResponse} from 'next/og';
 
-export const runtime = 'edge';
-
-const redHatMonoRegular = fetch(
-  new URL('../../../../public/fonts/RedHatMono-Regular.ttf', import.meta.url)
-    .href,
-).then((res) => res.arrayBuffer());
-
-const redHatMonoBold = fetch(
-  new URL('../../../../public/fonts/RedHatMono-Bold.ttf', import.meta.url).href,
-).then((res) => res.arrayBuffer());
+const redHatMonoRegular = readFile(
+  join(process.cwd(), 'public/fonts/RedHatMono-Regular.ttf'),
+);
+const redHatMonoBold = readFile(
+  join(process.cwd(), 'public/fonts/RedHatMono-Bold.ttf'),
+);
 
 export async function GET(request: Request) {
   try {
@@ -66,14 +64,16 @@ export async function GET(request: Request) {
           }}
         >
           <span>guisantos.dev</span>
-          {/** biome-ignore lint/performance/noImgElement: need to use */}
+          {/* eslint-disable @next/next/no-img-element -- ImageResponse needs a plain img. */}
+          {/* biome-ignore lint/performance/noImgElement: ImageResponse needs a plain img. */}
           <img
-            width="64"
-            height="64"
+            width={64}
+            height={64}
             src="https://github.com/ouwargui.png"
             style={{borderRadius: 32}}
             alt="Guilherme Santos"
           />
+          {/* eslint-enable @next/next/no-img-element */}
         </div>
       </div>,
       {
